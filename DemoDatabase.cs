@@ -3,7 +3,7 @@ using System.Data.Common;
 using System.Diagnostics.CodeAnalysis;
 using Microsoft.Data.SqlClient;
 
-namespace DataFence.SemanticKernel.Demo;
+namespace DotNetFence.SemanticKernel.Demo;
 
 // Offline database stand-in. It returns example rows only for this demo query.
 public sealed class DemoDatabase : DbConnection

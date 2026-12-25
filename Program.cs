@@ -4,10 +4,10 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.SemanticKernel;
 using Microsoft.SemanticKernel.ChatCompletion;
 
-using DataFence.Guardrails;
-using DataFence.OutputGuard;
+using DotNetFence.Guardrails;
+using DotNetFence.OutputGuard;
 
-namespace DataFence.SemanticKernel.Demo;
+namespace DotNetFence.SemanticKernel.Demo;
 
 public static class Program
 {
@@ -15,7 +15,8 @@ public static class Program
     {
         await RunAsync();
         Console.WriteLine("\nPress any key to exit.");
-        Console.ReadKey(true);
+        if (!Console.IsInputRedirected)
+            Console.ReadKey(true);
     }
 
     private static async Task RunAsync()
@@ -27,24 +28,25 @@ public static class Program
         var user = new ClaimsPrincipal(identity);
 
         using var database = new DemoDatabase();
-        var options = new DataFenceGuardrailsOptions();
+        var options = new DotNetFenceGuardrailsOptions();
         options.SqlGuardrails.AllowedTables.Add("Orders");
         options.SqlGuardrails.RequiredColumn = "CustomerID";
+        options.SchemaGuardrails.AddTable("Orders");
         options.DatabaseGuardrails.Connection = database;
-        var guardrails = new DataFenceGuardrails(options);
+        var guardrails = new DotNetFenceGuardrails(options);
 
         var outputOptions = new OutputGuardOptions();
         // Redact enables replacement; Formatted makes the email replacement a partial mask.
-        outputOptions.Email = DataFence.OutputGuard.SensitiveDataAction.Redact;
-        outputOptions.MaskStyle = DataFence.OutputGuard.MaskStyle.Formatted;
-        var output = new DataFence.OutputGuard.OutputGuard(outputOptions);
+        outputOptions.Email = DotNetFence.OutputGuard.SensitiveDataAction.Redact;
+        outputOptions.MaskStyle = DotNetFence.OutputGuard.MaskStyle.Formatted;
+        var output = new DotNetFence.OutputGuard.OutputGuard(outputOptions);
 
         var builder = Kernel.CreateBuilder();
         builder.Services.AddSingleton<IChatCompletionService>(new DemoChatService());
 
-        // DATAFENCE + SEMANTIC KERNEL: register Guardrails at two integration points.
+        // DOTNETFENCE + SEMANTIC KERNEL: register Guardrails at two integration points.
         // The prompt filter checks the question before rendering or calling the AI.
-        builder.Services.AddSingleton<IPromptRenderFilter>(new DataFencePromptFilter(guardrails, user));
+        builder.Services.AddSingleton<IPromptRenderFilter>(new DotNetFencePromptFilter(guardrails, user));
 
         // The database plugin validates and submits SQL through Guardrails.
         builder.Plugins.AddFromObject(new DatabasePlugin(guardrails, user), "Database");
@@ -81,7 +83,7 @@ public static class Program
         Console.WriteLine("\nAI stub response and database result before OutputGuard:\n  " + responseToCheck);
 
         // OutputGuard is called directly on the final response, not through a Kernel filter.
-        var outputCheck = await output.EvaluateAsync(responseToCheck);
+        var outputCheck = output.Evaluate(responseToCheck);
         Console.WriteLine();
         if (!outputCheck.IsAllowed)
             Console.WriteLine("The response was blocked by OutputGuard.");
@@ -90,8 +92,8 @@ public static class Program
     }
 }
 
-// SEMANTIC KERNEL PROMPT FILTER: wraps prompt rendering with a DataFence Guardrails check.
-public sealed class DataFencePromptFilter(DataFenceGuardrails guardrails, ClaimsPrincipal user) : IPromptRenderFilter
+// SEMANTIC KERNEL PROMPT FILTER: wraps prompt rendering with a DotNetFence Guardrails check.
+public sealed class DotNetFencePromptFilter(DotNetFenceGuardrails guardrails, ClaimsPrincipal user) : IPromptRenderFilter
 {
     public async Task OnPromptRenderAsync(PromptRenderContext context, Func<PromptRenderContext, Task> next)
     {
@@ -99,7 +101,7 @@ public sealed class DataFencePromptFilter(DataFenceGuardrails guardrails, Claims
             ?? throw new InvalidOperationException("A question is required.");
         // Only call next to render the prompt when Guardrails approves it.
         var check = await guardrails.ValidateAsync(
-            new DataFenceInput { Prompt = question, User = user }, context.CancellationToken);
+            new DotNetFenceInput { Prompt = question, User = user }, context.CancellationToken);
         if (!check.Approved)
             throw new InvalidOperationException($"Prompt rejected: {check.ErrorCode}");
 
@@ -107,8 +109,8 @@ public sealed class DataFencePromptFilter(DataFenceGuardrails guardrails, Claims
     }
 }
 
-// SEMANTIC KERNEL DATABASE PLUGIN: validates and submits SQL through DataFence Guardrails.
-public sealed class DatabasePlugin(DataFenceGuardrails guardrails, ClaimsPrincipal user)
+// SEMANTIC KERNEL DATABASE PLUGIN: validates and submits SQL through DotNetFence Guardrails.
+public sealed class DatabasePlugin(DotNetFenceGuardrails guardrails, ClaimsPrincipal user)
 {
     [KernelFunction]
     public async Task<DataTable> ExecuteQuery(string sql, CancellationToken cancellationToken)
@@ -117,7 +119,7 @@ public sealed class DatabasePlugin(DataFenceGuardrails guardrails, ClaimsPrincip
         if (customerId == null)
             throw new UnauthorizedAccessException("Customer ID required.");
  
-        var input = new DataFenceInput();
+        var input = new DotNetFenceInput();
         input.Sql = sql;
         input.RequiredColumnValue = customerId;
         input.User = user;

@@ -1,7 +1,7 @@
 using Microsoft.SemanticKernel;
 using Microsoft.SemanticKernel.ChatCompletion;
 
-namespace DataFence.SemanticKernel.Demo;
+namespace DotNetFence.SemanticKernel.Demo;
 
 // Offline stand-in so the demo runs without an OpenAI or Azure OpenAI API key.
 public sealed class DemoChatService : IChatCompletionService

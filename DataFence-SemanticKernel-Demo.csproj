@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+	<OutputType>Exe</OutputType>
+	<TargetFrameworks>net8.0;net10.0</TargetFrameworks>
+	<Version>1.2.0</Version>
+	<ImplicitUsings>enable</ImplicitUsings>
+	<Nullable>enable</Nullable>
+	<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+	<PackageReference Include="DotNetFence.AgentShield" Version="1.2.0" />
+	<PackageReference Include="DotNetFence.Guardrails" Version="1.2.0" />
+	<PackageReference Include="DotNetFence.OutputGuard" Version="1.2.0" />
+	<PackageReference Include="DotNetFence.RagGuard" Version="1.2.0" />
+	<PackageReference Include="Microsoft.SemanticKernel.Core" Version="1.83.0" />
+	<PackageReference Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
+</Project>

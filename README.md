@@ -1,13 +1,13 @@
-# DataFence.SemanticKernel.Demo
+# DotNetFence-SemanticKernel-Demo
 
 Companion demo for **Adding Deterministic Guardrails to Semantic Kernel in .NET**. It is an offline illustration, not a production application.
 
 ## Run in Visual Studio
 
-1. Open `DataFence.SemanticKernel.Demo.sln`, restore packages if prompted, and press **Ctrl+F5**.
+1. Open `DataFence-SemanticKernel-Demo.sln`, restore packages if prompted, and press **Ctrl+F5**.
 2. Press any key to exit. The pause requires interactive console input.
 
-The project targets .NET 8 and .NET 10 and uses the `DataFenceGuardrails` and `DataFenceOutputGuard` NuGet packages. Guardrails requires a license or active trial; OutputGuard is free. No model key or database is required. The sample uses Semantic Kernel APIs; Semantic Kernel itself brings Microsoft.Extensions.AI as a transitive dependency.
+The project targets .NET 8 and .NET 10 and uses the `DotNetFence.AgentShield`, `DotNetFence.Guardrails`, `DotNetFence.RagGuard`, and `DotNetFence.OutputGuard` NuGet packages. DotNetFence Guardrails requires a license or active trial; OutputGuard is free. No model key or database is required. The sample uses Semantic Kernel APIs; Semantic Kernel itself brings Microsoft.Extensions.AI as a transitive dependency.
 
 ## One request
 
