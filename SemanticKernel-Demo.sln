@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DataFence-SemanticKernel-Demo", "DataFence-SemanticKernel-Demo.csproj", "{878EAA16-72F5-46D2-9FE4-7844BE1B4508}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SemanticKernel-Demo", "SemanticKernel-Demo.csproj", "{878EAA16-72F5-46D2-9FE4-7844BE1B4508}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
