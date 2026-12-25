@@ -45,7 +45,7 @@ foreach ($file in $files) {
 	}
 }
 
-git add -A -- .gitignore README.md RELEASE-NOTES.md Release.ps1 SemanticKernel-Demo.sln SemanticKernel-Demo.csproj DataFence-SemanticKernel-Demo.sln DataFence-SemanticKernel-Demo.csproj Program.cs DemoChatService.cs DemoDatabase.cs
+git add -A -- .gitignore README.md RELEASE-NOTES.md Release.ps1 SemanticKernel-Demo.sln SemanticKernel-Demo.csproj Program.cs DemoChatService.cs DemoDatabase.cs
 if ($LASTEXITCODE -ne 0) {
 	throw 'Failed to stage release files.'
 }
